@@ -47,6 +47,15 @@
                 "1.27.*"
             ],
             "default": "1.26.*"
+        },
+        {
+            "name": "PyPy",
+            "arch": "x86",
+            "platform": "win64",
+            "versions": [
+                "3.9",
+                "3.10"
+            ]
         }
     ],
     "powershellModules": [

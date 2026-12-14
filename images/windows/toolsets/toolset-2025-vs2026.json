@@ -86,7 +86,7 @@
     "java": {
         "default": "17",
         "versions": [ "8", "11", "17", "21", "25"],
-        "install_script": "../scripts/build/Install-JavaTools.ps1"
+        "install_script": "../scripts/build/Install-JavaTools.ps1",
         "install_order": 14
     },
     "android": {
@@ -225,6 +225,7 @@
             "docker": "29.7.2",
             "compose": "2.40.3"
         }
+    },
     "webPlatformInstaller": {
         "install_script": "../scripts/build/Install-WebPlatformInstaller.ps1"
     },
