@@ -121,17 +121,20 @@
                 "27", "29", "30"
             ]
         },
-        "install_script": "../scripts/build/Install-AndroidSDK.ps1"
+        "install_script": "../scripts/build/Install-AndroidSDK.ps1",
+        "install_order": 15
     },
     "mingw": {
         "version": "14.*",
         "runtime": "ucrt",
-        "install_script": "../scripts/build/Install-Mingw64.ps1"
+        "install_script": "../scripts/build/Install-Mingw64.ps1",
+        "install_order": 39
     },
     "MsysPackages": {
         "msys2": [],
         "mingw": [],
-        "install_script": "../scripts/build/Install-Msys2.ps1"
+        "install_script": "../scripts/build/Install-Msys2.ps1",
+        "install_order": 30
     },
     "windowsFeatures": [
         { "name": "Containers" },
@@ -266,7 +269,8 @@
     ],
     "selenium": {
         "version": "4",
-        "install_script": "../scripts/build/Install-Selenium.ps1"
+        "install_script": "../scripts/build/Install-Selenium.ps1",
+        "install_order": 26
     },
     "npm": {
         "global_packages": [
