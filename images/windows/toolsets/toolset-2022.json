@@ -390,7 +390,7 @@
             "link": "https://github.com/actions/runner-images/pull/15459",
             "review-at": "2027-03-01"
         },
-        "install_script": "../scripts/build/Install-Kotlin.ps1"
+        "install_script": "../scripts/build/Install-Kotlin.ps1",
         "install_order": 51
     },
     "openssl": {
@@ -499,7 +499,7 @@
     },
     "miniconda": {
         "install_script": "../scripts/build/Install-Miniconda.ps1",
-        "install_order": 50,
+        "install_order": 50
     },
     "cosmosDbEmulator": {
         "install_script": "../scripts/build/Install-AzureCosmosDbEmulator.ps1",
@@ -519,10 +519,10 @@
     },
     "codeql": {
         "install_script": "../scripts/build/Install-CodeQLBundle.ps1",
-        "install_order": 40,
+        "install_order": 40
     },
     "toolsetEnvironment": {
         "install_script": "../scripts/build/Configure-Toolset.ps1",
-        "install_order": 0,
+        "install_order": 0
     }
 }

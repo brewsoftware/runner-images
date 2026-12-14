@@ -76,18 +76,30 @@ function Resolve-ToolsetInstallScriptPath {
 }
 
 $toolsetContent = Get-ToolsetContent
+$declarationOrder = 0
 $installScripts = @(
     foreach ($property in $toolsetContent.PSObject.Properties) {
         if ($property.Value -is [pscustomobject] -and ($property.Value.PSObject.Properties.Name -contains "install_script")) {
             $scriptPath = Resolve-ToolsetInstallScriptPath -RelativePath $property.Value.install_script
             if ($scriptPath) {
+                $installOrderProperty = $property.Value.PSObject.Properties["install_order"]
                 [pscustomobject]@{
-                    Tool = $property.Name
-                    ScriptPath = $scriptPath
+                    Tool             = $property.Name
+                    ScriptPath       = $scriptPath
+                    InstallOrder     = if ($null -eq $installOrderProperty) { [int]::MaxValue } else { [int]$installOrderProperty.Value }
+                    DeclarationOrder = $declarationOrder
                 }
             }
         }
+        $declarationOrder++
     }
+)
+
+$toolsetEnvironmentScript = @($installScripts | Where-Object Tool -eq "toolsetEnvironment")
+$installScripts = @(
+    $installScripts |
+        Where-Object Tool -ne "toolsetEnvironment" |
+        Sort-Object InstallOrder, DeclarationOrder
 )
 
 foreach ($installScript in $installScripts) {
@@ -120,4 +132,10 @@ foreach ($tool in $tools) {
         Write-Host "Installing $($tool.name) $toolVersion $($tool.arch)..."
         Install-Asset -ReleaseAsset $asset
     }
+}
+
+# Configure toolcache paths only after their tools have been installed.
+foreach ($installScript in $toolsetEnvironmentScript) {
+    Write-Host "Running install script for tool '$($installScript.Tool)' from $($installScript.ScriptPath)"
+    & $installScript.ScriptPath
 }
