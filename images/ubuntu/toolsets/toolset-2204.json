@@ -81,7 +81,8 @@
             "reason": "Kotlin 2.5.0 and later fail to run on JDK below 17, and the default Java on this image is 11",
             "link": "https://github.com/actions/runner-images/pull/15451",
             "review-at": "2027-03-01"
-        }
+        },
+        "install_script": "../scripts/build/install-kotlin.sh"
     },
     "android": {
         "cmdline-tools": "commandlinetools-linux-9477386_latest.zip",
@@ -252,6 +253,19 @@
             }
         ]
     },
+    "pipx": {
+        "install_script": "../scripts/build/install-pipx-packages.sh",
+        "packages": [
+            {
+                "package": "yamllint",
+                "cmd": "yamllint"
+            },
+            {
+                "package": "ansible-core",
+                "cmd": "ansible"
+            }
+        ]
+    },
     "dotnet": {
         "versions": [
             "8.0",
@@ -319,9 +333,6 @@
     },
     "swift": {
         "install_script": "../scripts/build/install-swift.sh"
-    },
-    "kotlin": {
-        "install_script": "../scripts/build/install-kotlin.sh"
     },
     "mysql": {
         "install_script": "../scripts/build/install-mysql.sh"
@@ -410,19 +421,6 @@
     "apt-common": {
         "install_script": "../scripts/build/install-apt-common.sh"
     },
-    "pipx": {
-        "install_script": "../scripts/build/install-pipx-packages.sh",
-        "packages": [
-            {
-                "package": "yamllint",
-                "cmd": "yamllint"
-            },
-            {
-                "package": "ansible-core",
-                "cmd": "ansible"
-            }
-        ]
-    },
     "node_modules": [
         {
             "name": "grunt",
@@ -483,7 +481,6 @@
             "reason": "Pinned to avoid CMake 4.0 compatibility issues; kept on CMake 3.x until the Ubuntu 22.04 image is retired",
             "link": "https://github.com/actions/runner-images/issues/11926",
             "review-at": "2027-04-17"
-        }
         },
         "install_script": "../scripts/build/install-cmake.sh"
     },
