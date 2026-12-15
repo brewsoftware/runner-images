@@ -88,6 +88,7 @@ $installScripts = @(
                     ScriptPath       = $scriptPath
                     InstallOrder     = if ($null -eq $installOrderProperty) { [int]::MaxValue } else { [int]$installOrderProperty.Value }
                     DeclarationOrder = $declarationOrder
+                    AfterToolcache   = $property.Value.install_after_toolcache -eq $true
                 }
             }
         }
@@ -102,7 +103,7 @@ $installScripts = @(
         Sort-Object InstallOrder, DeclarationOrder
 )
 
-foreach ($installScript in $installScripts) {
+foreach ($installScript in $installScripts | Where-Object { -not $_.AfterToolcache }) {
     Write-Host "Running install script for tool '$($installScript.Tool)' from $($installScript.ScriptPath)"
     & $installScript.ScriptPath
 }
@@ -135,7 +136,18 @@ foreach ($tool in $tools) {
 }
 
 # Configure toolcache paths only after their tools have been installed.
-foreach ($installScript in $toolsetEnvironmentScript) {
+if ($toolsetEnvironmentScript.Count -eq 0) {
+    & (Resolve-ToolsetInstallScriptPath -RelativePath "../scripts/build/Configure-Toolset.ps1")
+} else {
+    foreach ($installScript in $toolsetEnvironmentScript) {
+        Write-Host "Running install script for tool '$($installScript.Tool)' from $($installScript.ScriptPath)"
+        & $installScript.ScriptPath
+    }
+}
+
+Update-Environment
+
+foreach ($installScript in $installScripts | Where-Object AfterToolcache) {
     Write-Host "Running install script for tool '$($installScript.Tool)' from $($installScript.ScriptPath)"
     & $installScript.ScriptPath
 }

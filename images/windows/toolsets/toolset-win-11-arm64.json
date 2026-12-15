@@ -244,8 +244,7 @@
         "sdk": {
             "version": "8.7.157",
             "checksum": "32ECB92CA3C9369A0BEA688737F9714E93EC1F8022D1708ABF5084E5B1F9EFBA"
-        },
-        "install_script": "../scripts/build/Install-ServiceFabricSDK.ps1"
+        }
     },
     "dotnet": {
         "versions": [

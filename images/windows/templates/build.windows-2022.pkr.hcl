@@ -35,8 +35,7 @@ build {
       "Move-Item '${var.image_folder}\\scripts\\helpers' '${var.helper_script_folder}\\ImageHelpers'",
       "New-Item -Type Directory -Path '${var.helper_script_folder}\\TestsHelpers\\'",
       "Move-Item '${var.image_folder}\\scripts\\tests\\Helpers.psm1' '${var.helper_script_folder}\\TestsHelpers\\TestsHelpers.psm1'",
-      "Move-Item '${var.image_folder}\\scripts\\tests' '${var.image_folder}\\tests'",
-      "Remove-Item -Recurse '${var.image_folder}\\scripts'"
+      "Move-Item '${var.image_folder}\\scripts\\tests' '${var.image_folder}\\tests'"
     ]
   }
 
@@ -130,6 +129,12 @@ build {
     ]
   }
 
+  provisioner "powershell" {
+    execution_policy = "remotesigned"
+    environment_vars = ["IMAGE_FOLDER=${var.image_folder}", "TEMP_DIR=${var.temp_dir}"]
+    scripts          = ["${path.root}/../scripts/build/Install-ServiceFabricSDK.ps1"]
+  }
+
   provisioner "windows-restart" {
     restart_timeout = "10m"
   }
@@ -142,8 +147,14 @@ build {
     environment_vars = ["IMAGE_FOLDER=${var.image_folder}", "TEMP_DIR=${var.temp_dir}"]
     scripts          = [
       "${path.root}/../scripts/build/Install-Toolset.ps1",
-      "${path.root}/../scripts/build/Configure-Toolset.ps1"
+      "${path.root}/../scripts/build/Install-Mercurial.ps1",
+      "${path.root}/../scripts/build/Install-AliyunCli.ps1",
+      "${path.root}/../scripts/build/Configure-Diagnostics.ps1"
     ]
+  }
+
+  provisioner "powershell" {
+    inline = ["Remove-Item -Recurse '${var.image_folder}\\scripts'"]
   }
 
   provisioner "powershell" {
